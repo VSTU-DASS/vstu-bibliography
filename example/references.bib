@@ -1,0 +1,427 @@
+% Синтетический набор источников, специально подобранный для проверки
+% всех веток render.typ и граничных случаев полей .bib:
+% - число авторов: 0, 1, 2, 3, 4, 5, 6;
+% - автор-организация (без given, initials() отдаёт "");
+% - "слипшиеся" инициалы в фигурных скобках (literal name), как бывает в
+%   реальных .bib-файлах (S.-M. Kim и т. п.);
+% - отсутствующие необязательные поля (edition/isbn/pagetotal/pages/url/
+%   urldate/date/number);
+% - pages как диапазон и как одно число (report: pages-or-total-text);
+% - volume/issue по отдельности и вместе;
+% - тип, не имеющий отдельной схемы в render.typ (misc) - проверка отката
+%   в render.book();
+% - тип, который citegeist/biblatex не распознаёт напрямую и схлопывает в
+%   "unknown" (standard) - проверка восстановления типа в lib.typ.
+
+% --- book: 1 автор, все поля заполнены ---
+
+@book{bookOneAuthorFull,
+    title = {Основы гидроакустики},
+    author = {Урик, Роберт Дж.},
+    date = {1978},
+    edition = {2},
+    publisher = {Судостроение},
+    location = {Ленинград},
+    pagetotal = {448},
+    isbn = {978-5-0000-0001-1},
+    url = {https://example.org/urik-1978},
+    urldate = {2026-05-11},
+}
+
+% --- book: 2 автора, без необязательных полей (edition/isbn/pagetotal/url) ---
+
+@book{bookTwoAuthorsMinimal,
+    title = {Введение в сети связи},
+    author = {Иванов, Иван Иванович and Петров, Пётр Петрович},
+    date = {2020},
+    publisher = {Наука},
+    location = {Москва},
+}
+
+% --- book: 3 автора ---
+
+@book{bookThreeAuthors,
+    title = {Проектирование распределённых систем},
+    author = {Сидоров, Алексей Алексеевич and Кузнецов, Виктор Викторович and Попов, Дмитрий Дмитриевич},
+    date = {2019},
+    publisher = {БХВ-Петербург},
+    location = {Санкт-Петербург},
+    pagetotal = {320},
+    isbn = {978-5-9909805-2-5},
+}
+
+% --- book: ровно 4 автора (по ГОСТ - без заголовка, все перечисляются) ---
+
+@book{bookFourAuthors,
+    title = {Цифровая обработка сигналов},
+    author = {Алексеев, А. А. and Борисов, Б. Б. and Власов, В. В. and Гордеев, Г. Г.},
+    date = {2021},
+    publisher = {БХВ},
+    location = {Санкт-Петербург},
+    pagetotal = {448},
+    isbn = {978-5-2222-2222-2},
+}
+
+% --- book: 5 авторов (по ГОСТ - первые три + "[и др.]", без запятой перед) ---
+
+@book{bookFiveAuthors,
+    title = {Моделирование телекоммуникационных систем},
+    author = {Сидоров, А. А. and Петров, Б. Б. and Кузнецов, В. В. and Смирнов, Г. Г. and Попов, Д. Д.},
+    date = {2020},
+    edition = {2},
+    publisher = {Горячая линия — Телеком},
+    location = {Москва},
+    pagetotal = {512},
+    isbn = {978-5-3333-3333-3},
+}
+
+% --- book: 6 авторов, автор-организация в списке физлиц не встречается,
+%     но проверяем что et-al работает и при явном перегрузе списка ---
+
+@book{bookSixAuthors,
+    title = {Коллективная монография по гидроакустике},
+    author = {Автор, А. А. and Автор, Б. Б. and Автор, В. В. and Автор, Г. Г. and Автор, Д. Д. and Автор, Е. Е.},
+    date = {2022},
+    publisher = {Наука},
+    location = {Москва},
+    pagetotal = {600},
+}
+
+% --- book: автор-организация (given == "" в parsed-names) ---
+
+@book{bookOrgAuthor,
+    title = {Руководство пользователя платформы},
+    author = {{Институт проблем передачи информации}},
+    date = {2023},
+    publisher = {ИППИ РАН},
+    location = {Москва},
+    pagetotal = {96},
+}
+
+% --- book: без авторов вообще (только заглавие) ---
+
+@book{bookNoAuthor,
+    title = {Сборник ГОСТов по библиографическому описанию},
+    date = {2018},
+    publisher = {Стандартинформ},
+    location = {Москва},
+    pagetotal = {65},
+}
+
+% --- article: 1 автор, volume + issue + диапазон страниц + doi/url ---
+
+@article{articleOneAuthorFull,
+    title = {Метод оценки SINR в гидроакустическом канале},
+    author = {Иванов, Иван Иванович},
+    date = {2023},
+    journaltitle = {Информационные технологии},
+    volume = {23},
+    number = {2},
+    pages = {54--58},
+    url = {https://doi.org/10.0000/it.2023.54},
+    urldate = {2026-03-12},
+}
+
+% --- article: 3 автора, только volume (без issue), без url ---
+
+@article{articleThreeAuthorsVolumeOnly,
+    title = {Underwater Acoustic Sensor Networks: Research Challenges},
+    author = {Akyildiz, Ian and Pompili, Dario and Melodia, Tommaso},
+    date = {2005-05},
+    journaltitle = {Ad Hoc Networks},
+    volume = {3},
+    pages = {257--279},
+}
+
+% --- article: 4 автора (заглавие первым), только issue (без volume),
+%     одна страница вместо диапазона ---
+
+@article{articleFourAuthorsIssueOnly,
+    title = {Оценка многолучевого распространения},
+    author = {Алексеев, А. А. and Борисов, Б. Б. and Власов, В. В. and Гордеев, Г. Г.},
+    date = {2022},
+    journaltitle = {Акустический журнал},
+    number = {4},
+    pages = {410},
+}
+
+% --- article: 5+ авторов, без journaltitle (граничный случай - нет
+%     контейнера) ---
+
+@article{articleFiveAuthorsNoJournal,
+    title = {Сравнение моделей затухания сигнала},
+    author = {Орлов, О. О. and Семёнов, С. С. and Фёдоров, Ф. Ф. and Григорьев, Г. Г. and Николаев, Н. Н.},
+    date = {2021},
+    pages = {12--20},
+}
+
+% --- article: "слипшиеся" инициалы в фигурных скобках (literal name) -
+%     given == "", initials() отдаёт "" ---
+
+@inproceedings{inproceedingsBracedInitials,
+    title = {Implementation of a Real-Time Time-Varying Channel Simulator},
+    booktitle = {OCEANS 2023 - Limerick},
+    author = {{S. -M. Kim} and {S. -G. Kim} and {Y. Choi} and {A. -R. Cho}},
+    date = {2023-06-05/2023-06-08},
+    pages = {1--4},
+}
+
+% --- inproceedings: eventtitle задан явно, есть location, 1 автор ---
+
+@inproceedings{inproceedingsEventtitle,
+    title = {Ключевые особенности проектирования сетевой гидроакустической системы связи},
+    author = {Блинов, Д. А.},
+    date = {2024-06-05},
+    eventtitle = {Труды XVII Всероссийской конференции «Прикладные технологии гидроакустики и гидрофизики» (ГА-2024)},
+    location = {Санкт-Петербург, Россия},
+    pages = {110--112},
+    url = {https://example.org/ga-2024},
+    urldate = {2026-05-11},
+}
+
+% --- inproceedings: нет ни eventtitle, ни booktitle - контейнер берётся
+%     из publisher (см. render.inproceedings) ---
+
+@inproceedings{inproceedingsPublisherAsContainer,
+    title = {Доклад без указания конференции явно},
+    author = {Николаев, Н. Н.},
+    date = {2020},
+    publisher = {Конференция МОЛОДЁЖЬ И НАУКА},
+    location = {Волгоград},
+    pages = {5--9},
+}
+
+% --- report: pagetotal задан явно ---
+
+@report{reportPagetotal,
+    title = {The Benefits of Simulation-Driven Design},
+    author = {Cline, Greg},
+    date = {2017-05},
+    institution = {Aberdeen Group},
+    location = {Waltham, MA},
+    pagetotal = {24},
+    url = {https://example.org/aberdeen-2017},
+    urldate = {2026-05-20},
+}
+
+% --- report: только pages как диапазон (нет pagetotal) ---
+
+@report{reportPagesRange,
+    title = {Отчёт о натурных испытаниях гидроакустического модема},
+    author = {Григорьев, Г. Г.},
+    date = {2022},
+    institution = {ВолгГТУ},
+    location = {Волгоград},
+    pages = {3--47},
+}
+
+% --- report: только pages как одно число - трактуется как общий объём
+%     (pages-or-total-text), а не как "С. N" ---
+
+@report{reportPagesSingleAsTotal,
+    title = {The BELLHOP Manual and User's Guide: Preliminary Draft},
+    author = {Porter, Michael B.},
+    date = {2011-01-31},
+    institution = {Heat, Light, and Sound Research, Inc.},
+    location = {La Jolla, CA},
+    pages = {57},
+}
+
+% --- report: без institution и без location (только автор, заглавие, год) ---
+
+@report{reportMinimal,
+    title = {Внутренний технический отчёт без указания организации},
+    author = {Смирнов, С. С.},
+    date = {2019},
+}
+
+% --- online: автор-организация, есть дата и дата обращения ---
+
+@online{onlineOrgAuthorWithDate,
+    title = {PCB Design Software: OrCAD X},
+    author = {{Cadence Design Systems}},
+    date = {2024},
+    organization = {Cadence},
+    url = {https://www.cadence.com/orcad},
+    urldate = {2026-05-11},
+}
+
+% --- online: без автора вообще, без даты публикации (только urldate) ---
+
+@online{onlineNoAuthorNoDate,
+    title = {Обзор протоколов подводной связи},
+    organization = {Хабр},
+    url = {https://habr.com/ru/articles/000000/},
+    urldate = {2026-05-11},
+}
+
+% --- online: есть автор-физлицо и организация одновременно ---
+
+@online{onlinePersonAndOrg,
+    title = {Modem 6 Mini (Subsea)},
+    author = {Nutley, R. J.},
+    organization = {Sonardyne},
+    date = {2021},
+    url = {https://www.sonardyne.com/modem-6-mini},
+    urldate = {2026-05-11},
+}
+
+% --- standard: обозначение (number) задано; entry_type "standard" не
+%     распознаётся citegeist/biblatex напрямую (это тип из мира Zotero/CSL,
+%     а не BibLaTeX) и схлопывается в "unknown" - lib.typ восстанавливает
+%     его обратно в "standard", разобрав исходный текст .bib напрямую
+%     (см. _scan-entry-types в lib.typ) ---
+
+@standard{standardWithNumber,
+    title = {Information technology — Open Systems Interconnection — Basic Reference Model},
+    number = {ISO/IEC 7498-1:1994},
+    date = {1994-11},
+    publisher = {ISO/IEC},
+    url = {https://www.iso.org/standard/20269.html},
+    urldate = {2026-05-11},
+}
+
+% --- standard: number не задан (граничный случай - заголовок начинается
+%     сразу с заглавия) ---
+
+@standard{standardWithoutNumber,
+    title = {Стандарт без явного обозначения в тестовых данных},
+    date = {2020},
+    publisher = {Стандартинформ},
+    location = {Москва},
+    pagetotal = {40},
+}
+
+% --- misc: entry_type "misc" не входит ни в одну явную ветку entry() ->
+%     должен откатиться на render.book() (fallback) ---
+
+@misc{miscFallback,
+    title = {Источник произвольного типа без выделенной схемы оформления},
+    author = {Кузьмин, К. К.},
+    date = {2023},
+    publisher = {Прочее издательство},
+    location = {Казань},
+}
+
+% --- book: многотомное издание целиком (поле volumes, без volume) ---
+
+@book{bookMultivolumeWhole,
+    title = {Основы гидроакустики},
+    author = {Урик, Роберт Дж.},
+    date = {1978},
+    publisher = {Судостроение},
+    location = {Ленинград},
+    volumes = {2},
+    isbn = {978-5-0000-0002-2},
+}
+
+% --- book: отдельный том многотомного издания (volume + maintitle) ---
+
+@book{bookMultivolumeTome,
+    title = {Распространение звука},
+    maintitle = {Основы гидроакустики},
+    author = {Урик, Роберт Дж.},
+    date = {1978},
+    publisher = {Судостроение},
+    location = {Ленинград},
+    volume = {1},
+    volumes = {2},
+    pagetotal = {224},
+    isbn = {978-5-0000-0002-2},
+}
+
+% --- book: серия (series) и ЭБС для авторизованных пользователей (note) ---
+
+@book{bookSeriesAndEbs,
+    title = {Теория связи в гидроакустических каналах},
+    author = {Смирнова, А. В.},
+    date = {2019},
+    publisher = {Лань},
+    location = {Санкт-Петербург},
+    pagetotal = {212},
+    series = {Библиотека студента},
+    isbn = {978-5-8114-0000-0},
+    url = {https://e.lanbook.com/book/000000},
+    urldate = {2026-05-11},
+    note = {ЭБС «Лань»},
+}
+
+% --- incollection: глава из книги, есть editor (сведения об
+%     ответственности за книгу после //) ---
+
+@incollection{incollectionWithEditor,
+    title = {Модели затухания сигнала в мелком море},
+    author = {Григорьев, Г. Г.},
+    editor = {Сидоров, А. А.},
+    booktitle = {Вопросы гидроакустики},
+    date = {2015},
+    publisher = {Наука},
+    location = {Москва},
+    pages = {45--60},
+}
+
+% --- thesis: диссертация - собственная схема (специальность и организация) ---
+
+@thesis{thesisDissertation,
+    title = {Модель гидроакустического канала для виртуальных испытаний},
+    author = {Котов, К. К.},
+    type = {дис. ... канд. техн. наук},
+    specialty = {05.13.18},
+    institution = {ВолгГТУ},
+    location = {Волгоград},
+    date = {2021},
+    pagetotal = {180},
+}
+
+% --- thesis: автореферат диссертации - та же схема, другая формулировка type ---
+
+@thesis{thesisAutoref,
+    title = {Модель гидроакустического канала для виртуальных испытаний},
+    author = {Котов, К. К.},
+    type = {автореф. дис. ... канд. техн. наук},
+    specialty = {05.13.18},
+    institution = {ВолгГТУ},
+    location = {Волгоград},
+    date = {2021},
+    pagetotal = {20},
+}
+
+% --- patent: бумажный вариант (объём страниц вместо URL) ---
+
+@patent{patentPaper,
+    title = {Гидроакустический модем с адаптивной коррекцией канала},
+    author = {Иванов, И. И.},
+    number = {2 700 000},
+    country = {RU},
+    ipc = {H04B 11/00},
+    applicationnumber = {2018112345},
+    filed = {2018-04-06},
+    date = {2020-01-15},
+    holder = {ВолгГТУ},
+    pagetotal = {8},
+}
+
+% --- legislation: правовой акт с URL (без публикации в официальном издании) ---
+
+@legislation{legislationOnline,
+    title = {О связи},
+    doctype = {Федеральный закон},
+    date = {2003-07-07},
+    number = {126-ФЗ},
+    revisiondate = {2023-05-01},
+    url = {http://pravo.gov.ru/proxy/ips/?docbody=&nd=102082561},
+    urldate = {2026-05-11},
+}
+
+% --- legislation: правовой акт, опубликованный в официальном издании
+%     (journaltitle задан) ---
+
+@legislation{legislationPublished,
+    title = {Об утверждении требований к гидроакустическому оборудованию},
+    doctype = {Приказ},
+    date = {2022-03-10},
+    number = {123},
+    journaltitle = {Собрание законодательства Российской Федерации},
+    issue = {12},
+    articleno = {1567},
+}
